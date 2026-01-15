@@ -4,6 +4,7 @@ import { use, useState } from "react";
 import Image from "next/image";
 import { Minus, Plus, Star } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { motion } from "framer-motion";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -40,7 +41,12 @@ export default function ProductPage({ params }: PageProps) {
           
           {/* Gallery */}
           <div className="space-y-4">
-            <div className="relative aspect-square bg-accent overflow-hidden">
+            <motion.div 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="relative aspect-square bg-accent overflow-hidden"
+            >
                <Image
                   src={product.images[0]}
                   alt={product.name}
@@ -48,21 +54,31 @@ export default function ProductPage({ params }: PageProps) {
                   className="object-cover"
                   priority
                 />
-            </div>
+            </motion.div>
             <div className="grid grid-cols-2 gap-4">
-                 <div className="relative aspect-square bg-accent overflow-hidden">
+                 <motion.div 
+                   initial={{ opacity: 0, y: 10 }}
+                   animate={{ opacity: 1, y: 0 }}
+                   transition={{ duration: 0.5, delay: 0.1 }}
+                   className="relative aspect-square bg-accent overflow-hidden"
+                 >
                    <Image
                       src={product.images[1]}
                       alt={product.name}
                       fill
                       className="object-cover"
                     />
-                </div>
+                </motion.div>
             </div>
           </div>
 
           {/* Details */}
-          <div className="flex flex-col justify-center">
+          <motion.div 
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="flex flex-col justify-center"
+          >
             <div className="mb-2 flex items-center gap-2">
               <div className="flex text-accent-color">
                 {[...Array(5)].map((_, i) => (
@@ -115,7 +131,7 @@ export default function ProductPage({ params }: PageProps) {
             <p className="text-xs text-text-muted text-center">
               Free shipping on orders over $2500. 10-year warranty included.
             </p>
-          </div>
+          </motion.div>
 
         </div>
       </div>

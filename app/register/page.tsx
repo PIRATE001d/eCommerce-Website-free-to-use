@@ -2,11 +2,17 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { motion } from "framer-motion";
 
 export default function RegisterPage() {
   return (
     <div className="min-h-[80vh] flex items-center justify-center bg-primary py-24">
-      <div className="w-full max-w-md px-8 py-12 bg-white border border-gray-100 shadow-sm">
+      <motion.div 
+        initial={{ opacity: 0, scale: 0.98, y: 10 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="w-full max-w-md px-8 py-12 bg-white border border-gray-100 shadow-sm"
+      >
         <div className="text-center mb-10">
           <h1 className="font-serif text-3xl text-text-primary mb-2">Create Account</h1>
           <p className="text-text-secondary text-sm">Join us for a personalized experience.</p>
@@ -57,7 +63,7 @@ export default function RegisterPage() {
             </Link>
           </p>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

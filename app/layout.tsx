@@ -4,6 +4,8 @@ import "./globals.css";
 import { UIProvider } from "@/context/UIContext";
 import { SearchPopup } from "@/components/ui/SearchPopup";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -33,7 +35,13 @@ export default function RootLayout({
         className={`${playfair.variable} ${inter.variable} antialiased font-sans bg-primary text-text-primary`}
       >
         <UIProvider>
-          {children}
+          <Navbar />
+          <div className="flex flex-col min-h-screen">
+             <main className="flex-grow">
+                {children}
+             </main>
+             <Footer />
+          </div>
           <SearchPopup />
           <CartDrawer />
         </UIProvider>

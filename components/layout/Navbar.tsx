@@ -44,9 +44,9 @@ export function Navbar() {
           >
             <Search className="w-5 h-5 stroke-[1.5]" />
           </button>
-          <button className="text-text-primary hover:text-text-muted transition-colors">
+          <Link href="/login" className="text-text-primary hover:text-text-muted transition-colors">
             <User className="w-5 h-5 stroke-[1.5]" />
-          </button>
+          </Link>
           <button 
             onClick={openCart}
             className="text-text-primary hover:text-text-muted transition-colors relative"

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
 
 // Dummy blog posts
 const posts = [
@@ -45,50 +46,73 @@ export default function JournalPage() {
     <div className="bg-primary min-h-screen py-24">
       <div className="container-custom">
         <div className="text-center max-w-2xl mx-auto mb-20">
-           <span className="text-xs font-medium uppercase tracking-widest text-text-muted mb-4 block">
+           <motion.span 
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="text-xs font-medium uppercase tracking-widest text-text-muted mb-4 block"
+          >
             The Journal
-          </span>
-          <h1 className="font-serif text-4xl md:text-5xl text-text-primary mb-6">
+          </motion.span>
+          <motion.h1 
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="font-serif text-4xl md:text-5xl text-text-primary mb-6"
+          >
             Stories & Inspiration
-          </h1>
-          <p className="text-text-secondary text-lg leading-relaxed">
+          </motion.h1>
+          <motion.p 
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="text-text-secondary text-lg leading-relaxed"
+          >
             Insights on design, sustainability, and the art of living well.
-          </p>
+          </motion.p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
           {posts.map((post, index) => (
-            <Link 
-              key={post.slug} 
-              href={`/journal/${post.slug}`}
-              className={`group flex flex-col ${index === 0 ? "md:col-span-2 md:grid md:grid-cols-2 md:items-center md:gap-12" : ""}`}
+            <motion.div
+              key={post.slug}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              className={index === 0 ? "md:col-span-2" : ""}
             >
-              <div className={`relative overflow-hidden bg-accent mb-6 ${index === 0 ? "h-[500px] mb-0" : "aspect-[16/10]"}`}>
-                <Image
-                  src={post.image}
-                  alt={post.title}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-              
-              <div className="flex flex-col items-start">
-                 <div className="flex items-center gap-4 text-xs font-medium uppercase tracking-widest text-text-muted mb-4">
-                    <span>{post.category}</span>
-                    <span className="w-1 h-1 rounded-full bg-border" />
-                    <span>{post.date}</span>
-                 </div>
-                <h2 className={`font-serif text-text-primary mb-4 group-hover:text-text-secondary transition-colors ${index === 0 ? "text-3xl md:text-4xl" : "text-2xl"}`}>
-                  {post.title}
-                </h2>
-                <p className="text-text-secondary mb-6 leading-relaxed line-clamp-3">
-                  {post.excerpt}
-                </p>
-                <span className="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-widest border-b border-black pb-1 group-hover:text-text-secondary group-hover:border-text-secondary transition-all">
-                  Read Article <ArrowRight className="w-4 h-4" />
-                </span>
-              </div>
-            </Link>
+              <Link 
+                href={`/journal/${post.slug}`}
+                className={`group flex flex-col ${index === 0 ? "md:grid md:grid-cols-2 md:items-center md:gap-12" : ""}`}
+              >
+                <div className={`relative overflow-hidden bg-accent mb-6 ${index === 0 ? "h-[500px] mb-0" : "aspect-[16/10]"}`}>
+                  <Image
+                    src={post.image}
+                    alt={post.title}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                
+                <div className="flex flex-col items-start">
+                   <div className="flex items-center gap-4 text-xs font-medium uppercase tracking-widest text-text-muted mb-4">
+                      <span>{post.category}</span>
+                      <span className="w-1 h-1 rounded-full bg-border" />
+                      <span>{post.date}</span>
+                   </div>
+                  <h2 className={`font-serif text-text-primary mb-4 group-hover:text-text-secondary transition-colors ${index === 0 ? "text-3xl md:text-4xl" : "text-2xl"}`}>
+                    {post.title}
+                  </h2>
+                  <p className="text-text-secondary mb-6 leading-relaxed line-clamp-3">
+                    {post.excerpt}
+                  </p>
+                  <span className="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-widest border-b border-black pb-1 group-hover:text-text-secondary group-hover:border-text-secondary transition-all">
+                    Read Article <ArrowRight className="w-4 h-4" />
+                  </span>
+                </div>
+              </Link>
+            </motion.div>
           ))}
         </div>
       </div>
