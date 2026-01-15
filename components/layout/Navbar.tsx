@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { Search, ShoppingBag, User } from "lucide-react";
+import { useUI } from "@/context/UIContext";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -9,6 +12,8 @@ const navLinks = [
 ];
 
 export function Navbar() {
+  const { openSearch, openCart } = useUI();
+
   return (
     <header className="sticky top-0 z-50 bg-primary/95 backdrop-blur-sm border-b border-gray-100">
       <div className="container-custom h-20 flex items-center justify-between">
@@ -33,13 +38,19 @@ export function Navbar() {
 
         {/* Icons */}
         <div className="flex items-center gap-6">
-          <button className="text-text-primary hover:text-text-muted transition-colors">
+          <button 
+            onClick={openSearch}
+            className="text-text-primary hover:text-text-muted transition-colors"
+          >
             <Search className="w-5 h-5 stroke-[1.5]" />
           </button>
           <button className="text-text-primary hover:text-text-muted transition-colors">
             <User className="w-5 h-5 stroke-[1.5]" />
           </button>
-          <button className="text-text-primary hover:text-text-muted transition-colors relative">
+          <button 
+            onClick={openCart}
+            className="text-text-primary hover:text-text-muted transition-colors relative"
+          >
             <ShoppingBag className="w-5 h-5 stroke-[1.5]" />
             <span className="absolute -top-1 -right-1 flex h-3 w-3 items-center justify-center rounded-full bg-accent-color text-[8px] text-white">
               2
