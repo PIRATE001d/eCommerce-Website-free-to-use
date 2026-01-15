@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FFFFFF;
+  --color-secondary: #F9F9F7;
+  --color-accent: #E8E6E1;
+  
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #5A5A5A;
+  --color-text-muted: #9CA3AF;
+  
+  --color-btn-bg: #2D2D2D;
+  --color-btn-text: #FFFFFF;
+  --color-btn-hover: #000000;
+  
+  --color-accent-color: #C2A48D;
+
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-inter);
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 md:px-8;
+  }
+}
+
+/* Base Styles */
+@layer base {
+  body {
+    @apply bg-primary text-text-primary;
+  }
+}
